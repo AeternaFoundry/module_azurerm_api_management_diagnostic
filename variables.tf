@@ -158,10 +158,42 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_diagnostics : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        can(regex("^[0-9a-zA-Z-]{1,50}$", v.api_management_name))
+      )
+    ])
+    error_message = "[from validate.ApiManagementServiceName: must match ^[0-9a-zA-Z-]{1,50}$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
         v.sampling_percentage == null || (v.sampling_percentage >= 0.0 && v.sampling_percentage <= 100.0)
       )
     ])
     error_message = "must be between 0.0 and 100.0"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.verbosity == null || (contains(["error", "information", "verbose"], v.verbosity))
+      )
+    ])
+    error_message = "must be one of: error, information, verbose"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.http_correlation_protocol == null || (contains(["Legacy", "None", "W3C"], v.http_correlation_protocol))
+      )
+    ])
+    error_message = "must be one of: Legacy, None, W3C"
   }
   validation {
     condition = alltrue([
@@ -174,10 +206,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_diagnostics : (
+        v.frontend_request == null || (v.frontend_request.data_masking == null || (v.frontend_request.data_masking.query_params == null || alltrue([for item in v.frontend_request.data_masking.query_params : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
         v.frontend_request == null || (v.frontend_request.data_masking == null || (v.frontend_request.data_masking.query_params == null || alltrue([for item in v.frontend_request.data_masking.query_params : (length(item.value) > 0)])))
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.frontend_request == null || (v.frontend_request.data_masking == null || (v.frontend_request.data_masking.headers == null || alltrue([for item in v.frontend_request.data_masking.headers : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
   }
   validation {
     condition = alltrue([
@@ -198,10 +246,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_diagnostics : (
+        v.frontend_response == null || (v.frontend_response.data_masking == null || (v.frontend_response.data_masking.query_params == null || alltrue([for item in v.frontend_response.data_masking.query_params : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
         v.frontend_response == null || (v.frontend_response.data_masking == null || (v.frontend_response.data_masking.query_params == null || alltrue([for item in v.frontend_response.data_masking.query_params : (length(item.value) > 0)])))
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.frontend_response == null || (v.frontend_response.data_masking == null || (v.frontend_response.data_masking.headers == null || alltrue([for item in v.frontend_response.data_masking.headers : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
   }
   validation {
     condition = alltrue([
@@ -222,10 +286,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_diagnostics : (
+        v.backend_request == null || (v.backend_request.data_masking == null || (v.backend_request.data_masking.query_params == null || alltrue([for item in v.backend_request.data_masking.query_params : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
         v.backend_request == null || (v.backend_request.data_masking == null || (v.backend_request.data_masking.query_params == null || alltrue([for item in v.backend_request.data_masking.query_params : (length(item.value) > 0)])))
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.backend_request == null || (v.backend_request.data_masking == null || (v.backend_request.data_masking.headers == null || alltrue([for item in v.backend_request.data_masking.headers : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
   }
   validation {
     condition = alltrue([
@@ -246,10 +326,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_diagnostics : (
+        v.backend_response == null || (v.backend_response.data_masking == null || (v.backend_response.data_masking.query_params == null || alltrue([for item in v.backend_response.data_masking.query_params : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
         v.backend_response == null || (v.backend_response.data_masking == null || (v.backend_response.data_masking.query_params == null || alltrue([for item in v.backend_response.data_masking.query_params : (length(item.value) > 0)])))
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.backend_response == null || (v.backend_response.data_masking == null || (v.backend_response.data_masking.headers == null || alltrue([for item in v.backend_response.data_masking.headers : (contains(["Hide", "Mask"], item.mode))])))
+      )
+    ])
+    error_message = "must be one of: Hide, Mask"
   }
   validation {
     condition = alltrue([
@@ -259,6 +355,14 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 15 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_diagnostics : (
+        v.operation_name_format == null || (contains(["Name", "Url"], v.operation_name_format))
+      )
+    ])
+    error_message = "must be one of: Name, Url"
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
